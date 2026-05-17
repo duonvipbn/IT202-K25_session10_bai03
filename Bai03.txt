@@ -1,0 +1,18 @@
+PHẦN A
+1. Phân tích I/O
+departments: Lấy department_id và department_name
+patients: đếm tổng số bệnh nhân (COUNT) qua liên kết department_id
+invoices: tính tổng doanh thu (SUM) qua liên kết với bảng patients
+
+2. Đề xuất giải pháp
+Liên kết bảng: Sử dụng LEFT JOIN bắt đầu từ bảng departments để ngay cả những khoa chưa có bệnh nhân hay doanh thu vẫn hiển thị trong báo cáo
+
+Tính toán:
+
+Sử dụng hàm COUNT(DISTINCT p.patient_id) để đếm chính xác số lượng bệnh nhân duy nhất.
+
+Sử dụng hàm SUM(i.amount) để tính tổng doanh thu từ bảng hóa đơn.
+
+Gom nhóm: Sử dụng GROUP BY theo department_id và department_name.
+
+Cơ chế bảo mật: Bản thân việc sử dụng các hàm tập hợp (SUM, COUNT) và mệnh đề GROUP BY sẽ biến View này chặn mọi lệnh UPDATE
